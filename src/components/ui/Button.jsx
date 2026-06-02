@@ -12,13 +12,13 @@ export const Button = ({
   const baseStyles = 'font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 relative overflow-hidden group uppercase tracking-wide'
 
   const variants = {
-    primary: 'bg-gradient-primary hover:shadow-glow hover:scale-105 text-white disabled:opacity-50 active:scale-95 shadow-glow',
-    secondary: 'bg-gradient-accent hover:shadow-glow-accent hover:scale-105 text-white disabled:opacity-50 active:scale-95 shadow-glow',
-    accent: 'bg-gradient-warm hover:shadow-lg hover:scale-105 text-white disabled:opacity-50 active:scale-95',
-    outline: 'border-2 border-primary text-primary hover:bg-primary hover:text-white hover:shadow-glow hover:scale-105 transition-all disabled:opacity-50',
+    primary: 'bg-gradient-primary hover:shadow-glow hover:scale-105 text-slate-950 disabled:opacity-50 active:scale-95 shadow-glow',
+    secondary: 'bg-gradient-accent hover:shadow-glow-accent hover:scale-105 text-slate-950 disabled:opacity-50 active:scale-95 shadow-glow',
+    accent: 'bg-gradient-warm hover:shadow-lg hover:scale-105 text-slate-950 disabled:opacity-50 active:scale-95',
+    outline: 'border-2 border-primary text-primary hover:bg-sky-50 hover:shadow-glow hover:scale-105 transition-all disabled:opacity-50',
     ghost: 'text-primary hover:bg-primary/10 disabled:opacity-50',
-    danger: 'bg-red-600 hover:bg-red-700 hover:shadow-lg hover:scale-105 text-white disabled:opacity-50 active:scale-95',
-    success: 'bg-green-600 hover:bg-green-700 hover:shadow-lg hover:scale-105 text-white disabled:opacity-50 active:scale-95',
+    danger: 'bg-sky-200 hover:bg-sky-100 hover:shadow-lg hover:scale-105 text-slate-950 disabled:opacity-50 active:scale-95',
+    success: 'bg-sky-200 hover:bg-sky-100 hover:shadow-lg hover:scale-105 text-slate-950 disabled:opacity-50 active:scale-95',
   }
 
   const sizes = {

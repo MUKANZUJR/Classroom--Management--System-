@@ -75,19 +75,19 @@ const DashboardLayoutNew = ({ children, pageTitle, pageDescription }) => {
   }
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(45,212,191,0.14),transparent_34%),linear-gradient(135deg,#020617_0%,#0f172a_48%,#111827_100%)] text-slate-100">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(186,230,253,0.75),transparent_34%),linear-gradient(135deg,#ffffff_0%,#f0f9ff_52%,#e0f2fe_100%)] text-slate-950">
       <div className="flex min-h-screen">
         {showNav && (
           <button
             type="button"
             aria-label="Close navigation"
             onClick={() => setShowNav(false)}
-            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-40 bg-sky-200/70 backdrop-blur-sm"
           />
         )}
 
         <aside
-          className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-white/10 bg-slate-950/95 px-4 py-5 shadow-2xl backdrop-blur-xl transition-transform duration-300 ${
+          className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-sky-200 bg-white/95 px-4 py-5 shadow-2xl shadow-sky-200/50 backdrop-blur-xl transition-transform duration-300 ${
             showNav ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
@@ -97,14 +97,14 @@ const DashboardLayoutNew = ({ children, pageTitle, pageDescription }) => {
                 <img
                   src={ZUT_LOGO}
                   alt="ZUT logo"
-                  className="h-10 w-10 rounded-lg bg-white object-contain p-1 shadow-lg shadow-cyan-500/20"
+                  className="h-10 w-10 rounded-lg bg-white object-contain p-1 shadow-lg shadow-sky-200"
                 />
               </div>
               <button
                 type="button"
                 aria-label="Close navigation"
                 onClick={() => setShowNav(false)}
-                className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
+                className="rounded-lg p-2 text-sky-700 transition-colors hover:bg-sky-50 hover:text-sky-900"
               >
                 <FiX size={20} />
               </button>
@@ -121,8 +121,8 @@ const DashboardLayoutNew = ({ children, pageTitle, pageDescription }) => {
                   onClick={() => goToPage(item.path)}
                   className={`group flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-semibold transition-all duration-200 ${
                     isActive
-                      ? 'bg-white text-slate-950 shadow-lg shadow-cyan-950/20'
-                      : 'text-slate-400 hover:bg-white/[0.08] hover:text-white'
+                      ? 'bg-sky-100 text-slate-950 shadow-lg shadow-sky-200/70'
+                      : 'text-sky-700 hover:bg-sky-50 hover:text-sky-900'
                   }`}
                 >
                   <Icon size={18} className={isActive ? 'text-cyan-700' : 'text-cyan-300/70 group-hover:text-cyan-200'} />
@@ -132,15 +132,15 @@ const DashboardLayoutNew = ({ children, pageTitle, pageDescription }) => {
             })}
           </nav>
 
-          <div className="rounded-lg border border-white/10 bg-white/[0.04] p-4">
-            <div className="text-xs uppercase tracking-[0.22em] text-slate-500">Signed in as</div>
-            <div className="mt-2 text-sm font-semibold text-white">{user?.name || 'User'}</div>
-            <div className="text-xs capitalize text-cyan-200/80">{user?.role || 'student'}</div>
+          <div className="rounded-lg border border-sky-200 bg-sky-50 p-4">
+            <div className="text-xs uppercase tracking-[0.22em] text-sky-600">Signed in as</div>
+            <div className="mt-2 text-sm font-semibold text-slate-950">{user?.name || 'User'}</div>
+            <div className="text-xs capitalize text-sky-700">{user?.role || 'student'}</div>
           </div>
 
           <button
             onClick={handleLogout}
-            className="mt-4 flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-semibold text-slate-400 transition-colors hover:bg-rose-500/10 hover:text-rose-200"
+            className="mt-4 flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-semibold text-sky-700 transition-colors hover:bg-sky-50 hover:text-sky-900"
           >
             <FiLogOut size={18} />
             Logout
@@ -148,25 +148,25 @@ const DashboardLayoutNew = ({ children, pageTitle, pageDescription }) => {
         </aside>
 
         <main className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-30 border-b border-white/10 bg-slate-950/70 px-5 py-4 backdrop-blur-xl md:px-8">
+          <header className="sticky top-0 z-30 border-b border-sky-200 bg-white/85 px-5 py-4 backdrop-blur-xl md:px-8">
             <div className="flex items-center justify-between gap-4">
               <div className="flex min-w-0 items-center gap-3">
                 <button
                   type="button"
                   aria-label="Open navigation"
                   onClick={() => setShowNav(true)}
-                  className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.06] text-cyan-100 transition-colors hover:bg-white/[0.1]"
+                  className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg border border-sky-200 bg-sky-50 text-sky-700 transition-colors hover:bg-white"
                 >
                   <FiMenu size={20} />
                 </button>
                 <div className="min-w-0">
-                  <h1 className="mt-1 truncate text-2xl font-bold text-white">{activePage}</h1>
-                  <p className="mt-1 hidden text-sm text-slate-400 md:block">{pageDescription}</p>
+                  <h1 className="mt-1 truncate text-2xl font-bold text-slate-950">{activePage}</h1>
+                  <p className="mt-1 hidden text-sm text-sky-700 md:block">{pageDescription}</p>
                 </div>
               </div>
 
               <div className="flex items-center gap-3">
-                <div className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.06] px-3 py-2">
+                <div className="flex items-center gap-3 rounded-lg border border-sky-200 bg-sky-50 px-3 py-2">
                   <img
                     src={ZUT_LOGO}
                     alt="ZUT logo"
@@ -182,8 +182,8 @@ const DashboardLayoutNew = ({ children, pageTitle, pageDescription }) => {
       </div>
 
       {announcementPopup && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 px-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-lg border border-white/10 bg-white p-6 text-slate-900 shadow-2xl">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-sky-200/70 px-4 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-lg border border-sky-200 bg-white p-6 text-slate-900 shadow-2xl">
             <div className="mb-3 inline-flex rounded-full bg-cyan-50 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-cyan-700">
               Announcement
             </div>
@@ -198,7 +198,7 @@ const DashboardLayoutNew = ({ children, pageTitle, pageDescription }) => {
                 sessionStorage.setItem(announcementPopup.storageKey, 'true')
                 setAnnouncementPopup(null)
               }}
-              className="mt-6 w-full rounded-lg bg-slate-950 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-slate-800"
+              className="mt-6 w-full rounded-lg bg-sky-200 px-4 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-white"
             >
               Got it
             </button>

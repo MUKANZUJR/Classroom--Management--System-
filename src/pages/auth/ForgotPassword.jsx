@@ -77,14 +77,14 @@ export const ForgotPassword = () => {
   }
 
   return (
-    <div className="min-h-screen overflow-hidden bg-[radial-gradient(circle_at_20%_20%,rgba(45,212,191,0.18),transparent_28%),radial-gradient(circle_at_80%_10%,rgba(251,191,36,0.12),transparent_24%),linear-gradient(135deg,#020617_0%,#0f172a_52%,#111827_100%)] px-5 py-8 text-slate-100">
+    <div className="min-h-screen overflow-hidden bg-[radial-gradient(circle_at_20%_20%,rgba(186,230,253,0.8),transparent_28%),radial-gradient(circle_at_80%_10%,rgba(224,242,254,0.9),transparent_24%),linear-gradient(135deg,#ffffff_0%,#f0f9ff_52%,#e0f2fe_100%)] px-5 py-8 text-slate-950">
       <div className="mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-md items-center justify-center">
-        <div className="w-full rounded-lg border border-white/10 bg-white/[0.08] p-6 shadow-2xl shadow-black/40 backdrop-blur-xl md:p-8">
+        <div className="w-full rounded-lg border border-sky-200 bg-white/85 p-6 shadow-2xl shadow-sky-200/60 backdrop-blur-xl md:p-8">
           <img src={ZUT_LOGO} alt="ZUT logo" className="h-12 w-12 rounded-lg bg-white object-contain p-1" />
 
           <div className="mt-6 mb-8">
-            <h1 className="text-2xl font-bold text-white">Forgot password?</h1>
-            <p className="mt-2 text-sm leading-6 text-slate-400">
+            <h1 className="text-2xl font-bold text-slate-950">Forgot password?</h1>
+            <p className="mt-2 text-sm leading-6 text-sky-700">
               {codeSent
                 ? 'Enter the 6-digit code and choose a new password.'
                 : 'Enter your email address and we will send you a reset code.'}
@@ -94,7 +94,7 @@ export const ForgotPassword = () => {
           {!codeSent ? (
             <form onSubmit={requestCode} className="space-y-5">
               <div>
-                <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+                <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-sky-700">
                   Email
                 </label>
                 <input
@@ -105,7 +105,7 @@ export const ForgotPassword = () => {
                     setIdentifier(e.target.value)
                     setError('')
                   }}
-                  className="w-full rounded-lg border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-white outline-none transition focus:border-cyan-200 focus:ring-2 focus:ring-cyan-200/20"
+                  className="w-full rounded-lg border border-sky-200 bg-white px-4 py-3 text-sm text-slate-950 outline-none transition focus:border-sky-300 focus:ring-2 focus:ring-sky-200"
                 />
                 {error && <p className="mt-1 text-sm text-rose-300">{error}</p>}
               </div>
@@ -113,19 +113,19 @@ export const ForgotPassword = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-lg bg-cyan-200 px-4 py-3 text-sm font-black text-slate-950 shadow-lg shadow-cyan-950/30 transition hover:bg-white disabled:cursor-not-allowed disabled:bg-slate-600 disabled:text-slate-300"
+                className="w-full rounded-lg bg-sky-200 px-4 py-3 text-sm font-black text-slate-950 shadow-lg shadow-sky-200 transition hover:bg-white disabled:cursor-not-allowed disabled:bg-sky-100 disabled:text-sky-700"
               >
                 {loading ? 'Sending...' : 'Send Reset Code'}
               </button>
             </form>
           ) : (
             <form onSubmit={resetPassword} className="space-y-5">
-              <div className="rounded-lg border border-cyan-200/20 bg-cyan-200/10 p-3 text-sm text-cyan-100">
+              <div className="rounded-lg border border-sky-200 bg-sky-50 p-3 text-sm text-sky-800">
                 A code was sent to <strong>{identifier}</strong>.
               </div>
 
               <div>
-                <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+                <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-sky-700">
                   6-Digit Code
                 </label>
                 <input
@@ -137,12 +137,12 @@ export const ForgotPassword = () => {
                     setCode(e.target.value.replace(/\D/g, ''))
                     setError('')
                   }}
-                  className="w-full rounded-lg border border-white/10 bg-slate-950/60 px-4 py-3 text-center text-lg font-black tracking-[0.35em] text-white outline-none transition focus:border-cyan-200 focus:ring-2 focus:ring-cyan-200/20"
+                  className="w-full rounded-lg border border-sky-200 bg-white px-4 py-3 text-center text-lg font-black tracking-[0.35em] text-slate-950 outline-none transition focus:border-sky-300 focus:ring-2 focus:ring-sky-200"
                 />
               </div>
 
               <div>
-                <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+                <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-sky-700">
                   New Password
                 </label>
                 <div className="relative">
@@ -150,12 +150,12 @@ export const ForgotPassword = () => {
                     type={showPassword ? 'text' : 'password'}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full rounded-lg border border-white/10 bg-slate-950/60 px-4 py-3 pr-11 text-sm text-white outline-none transition focus:border-cyan-200 focus:ring-2 focus:ring-cyan-200/20"
+                    className="w-full rounded-lg border border-sky-200 bg-white px-4 py-3 pr-11 text-sm text-slate-950 outline-none transition focus:border-sky-300 focus:ring-2 focus:ring-sky-200"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-3.5 text-slate-500 transition-colors hover:text-cyan-200"
+                    className="absolute right-4 top-3.5 text-sky-500 transition-colors hover:text-sky-700"
                   >
                     {showPassword ? <FiEyeOff /> : <FiEye />}
                   </button>
@@ -163,14 +163,14 @@ export const ForgotPassword = () => {
               </div>
 
               <div>
-                <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+                <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-sky-700">
                   Confirm Password
                 </label>
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full rounded-lg border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-white outline-none transition focus:border-cyan-200 focus:ring-2 focus:ring-cyan-200/20"
+                  className="w-full rounded-lg border border-sky-200 bg-white px-4 py-3 text-sm text-slate-950 outline-none transition focus:border-sky-300 focus:ring-2 focus:ring-sky-200"
                 />
                 {error && <p className="mt-1 text-sm text-rose-300">{error}</p>}
               </div>
@@ -178,7 +178,7 @@ export const ForgotPassword = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-lg bg-cyan-200 px-4 py-3 text-sm font-black text-slate-950 shadow-lg shadow-cyan-950/30 transition hover:bg-white disabled:cursor-not-allowed disabled:bg-slate-600 disabled:text-slate-300"
+                className="w-full rounded-lg bg-sky-200 px-4 py-3 text-sm font-black text-slate-950 shadow-lg shadow-sky-200 transition hover:bg-white disabled:cursor-not-allowed disabled:bg-sky-100 disabled:text-sky-700"
               >
                 {loading ? 'Resetting...' : 'Reset Password'}
               </button>
@@ -189,14 +189,14 @@ export const ForgotPassword = () => {
                   setCodeSent(false)
                   setCode('')
                 }}
-                className="w-full text-sm font-semibold text-cyan-200 hover:text-white"
+                className="w-full text-sm font-semibold text-sky-700 hover:text-sky-900"
               >
                 Choose another option
               </button>
             </form>
           )}
 
-          <Link to="/login" className="mt-6 flex items-center justify-center gap-2 text-sm font-semibold text-cyan-200 hover:text-white">
+          <Link to="/login" className="mt-6 flex items-center justify-center gap-2 text-sm font-semibold text-sky-700 hover:text-sky-900">
             <FiArrowLeft />
             Back to Login
           </Link>

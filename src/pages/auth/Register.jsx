@@ -6,9 +6,9 @@ import { validateEmail, validatePassword, validatePasswordStrength } from '../..
 import { authService } from '../../services/authService'
 
 const ROLES = [
-  { id: 'student', label: 'Student', icon: FiBookOpen, accent: 'border-cyan-200 bg-cyan-200 text-slate-950' },
-  { id: 'lecturer', label: 'Lecturer', icon: FiUserCheck, accent: 'border-violet-200 bg-violet-200 text-slate-950' },
-  { id: 'admin', label: 'Admin', icon: FiShield, accent: 'border-amber-200 bg-amber-200 text-slate-950' },
+  { id: 'student', label: 'Student', icon: FiBookOpen, accent: 'border-sky-300 bg-sky-200 text-slate-950' },
+  { id: 'lecturer', label: 'Lecturer', icon: FiUserCheck, accent: 'border-sky-300 bg-sky-200 text-slate-950' },
+  { id: 'admin', label: 'Admin', icon: FiShield, accent: 'border-sky-300 bg-sky-200 text-slate-950' },
 ]
 
 const ZUT_LOGO = '/zut%20logo.png.jpeg'
@@ -101,32 +101,32 @@ export const Register = () => {
   const passwordStrength = validatePasswordStrength(formData.password)
 
   const strengthStyles = {
-    weak: 'bg-rose-400',
-    medium: 'bg-amber-300',
-    strong: 'bg-emerald-300',
+    weak: 'bg-sky-200',
+    medium: 'bg-sky-300',
+    strong: 'bg-sky-400',
   }
 
   return (
-    <div className="min-h-screen overflow-hidden bg-[radial-gradient(circle_at_18%_18%,rgba(45,212,191,0.18),transparent_26%),radial-gradient(circle_at_78%_8%,rgba(251,191,36,0.12),transparent_24%),linear-gradient(135deg,#020617_0%,#0f172a_52%,#111827_100%)] px-5 py-8 text-slate-100">
+    <div className="min-h-screen overflow-hidden bg-[radial-gradient(circle_at_18%_18%,rgba(186,230,253,0.8),transparent_26%),radial-gradient(circle_at_78%_8%,rgba(224,242,254,0.9),transparent_24%),linear-gradient(135deg,#ffffff_0%,#f0f9ff_52%,#e0f2fe_100%)] px-5 py-8 text-slate-950">
       <div className="mx-auto grid min-h-[calc(100vh-4rem)] w-full max-w-6xl grid-cols-1 items-center gap-8 lg:grid-cols-[0.92fr_1.08fr]">
         <section className="hidden lg:block">
           <div className="max-w-xl">
-            <div className="inline-flex rounded-full border border-amber-200/20 bg-amber-200/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-amber-100">
+            <div className="inline-flex rounded-full border border-sky-200 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-sky-700">
               Access Setup
             </div>
-            <h1 className="mt-6 text-5xl font-black leading-tight text-white">
+            <h1 className="mt-6 text-5xl font-black leading-tight text-slate-950">
               Create the right workspace from day one.
             </h1>
-            <p className="mt-5 text-lg leading-8 text-slate-300">
+            <p className="mt-5 text-lg leading-8 text-sky-700">
               Choose the account role once during signup. After that, login automatically opens the matching dashboard.
             </p>
             <div className="mt-8 grid grid-cols-3 gap-3">
               {ROLES.map((role) => {
                 const Icon = role.icon
                 return (
-                  <div key={role.id} className="rounded-lg border border-white/10 bg-white/[0.06] p-4 backdrop-blur-md">
+                  <div key={role.id} className="rounded-lg border border-sky-200 bg-white/80 p-4 backdrop-blur-md">
                     <Icon className="text-cyan-200" size={22} />
-                    <div className="mt-3 text-sm font-semibold text-slate-200">{role.label}</div>
+                    <div className="mt-3 text-sm font-semibold text-sky-800">{role.label}</div>
                   </div>
                 )
               })}
@@ -135,43 +135,43 @@ export const Register = () => {
         </section>
 
         <section className="mx-auto w-full max-w-xl">
-          <div className="rounded-lg border border-white/10 bg-white/[0.08] p-6 shadow-2xl shadow-black/40 backdrop-blur-xl md:p-8">
+          <div className="rounded-lg border border-sky-200 bg-white/85 p-6 shadow-2xl shadow-sky-200/60 backdrop-blur-xl md:p-8">
             {success ? (
               <div>
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-lg bg-emerald-300 text-slate-950">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-lg bg-sky-200 text-slate-950">
                   <FiUserCheck size={30} />
                 </div>
                 <div className="mt-6 text-center">
-                  <h2 className="text-2xl font-bold text-white">Welcome, {userData?.name}.</h2>
-                  <p className="mt-2 text-sm leading-6 text-slate-300">
-                    Your <span className="font-bold capitalize text-cyan-200">{userData?.role}</span> account has been created.
+                  <h2 className="text-2xl font-bold text-slate-950">Welcome, {userData?.name}.</h2>
+                  <p className="mt-2 text-sm leading-6 text-sky-700">
+                    Your <span className="font-bold capitalize text-sky-700">{userData?.role}</span> account has been created.
                   </p>
                 </div>
 
-                <div className="mt-6 space-y-3 rounded-lg border border-white/10 bg-slate-950/60 p-4">
+                <div className="mt-6 space-y-3 rounded-lg border border-sky-200 bg-sky-50 p-4">
                   <div className="flex justify-between gap-4 text-sm">
                     <span className="text-slate-400">Name</span>
-                    <span className="font-semibold text-white">{userData?.name}</span>
+                    <span className="font-semibold text-slate-950">{userData?.name}</span>
                   </div>
                   <div className="flex justify-between gap-4 text-sm">
                     <span className="text-slate-400">Email</span>
-                    <span className="font-semibold text-white">{userData?.email}</span>
+                    <span className="font-semibold text-slate-950">{userData?.email}</span>
                   </div>
                   <div className="flex justify-between gap-4 text-sm">
                     <span className="text-slate-400">Role</span>
-                    <span className="font-semibold capitalize text-white">{userData?.role}</span>
+                    <span className="font-semibold capitalize text-slate-950">{userData?.role}</span>
                   </div>
                   {userData?.schoolId && (
                     <div className="flex justify-between gap-4 text-sm">
                       <span className="text-slate-400">{userData?.role === 'student' ? 'Student ID' : 'Lecturer ID'}</span>
-                      <span className="font-semibold text-white">{userData.schoolId}</span>
+                      <span className="font-semibold text-slate-950">{userData.schoolId}</span>
                     </div>
                   )}
                 </div>
 
                 <button
                   onClick={() => navigate('/login')}
-                  className="mt-6 w-full rounded-lg bg-cyan-200 px-4 py-3 text-sm font-black text-slate-950 shadow-lg shadow-cyan-950/30 transition hover:bg-white"
+                  className="mt-6 w-full rounded-lg bg-sky-200 px-4 py-3 text-sm font-black text-slate-950 shadow-lg shadow-sky-200 transition hover:bg-white"
                 >
                   Continue to Login
                 </button>
@@ -182,51 +182,51 @@ export const Register = () => {
                   <img
                     src={ZUT_LOGO}
                     alt="ZUT logo"
-                    className="h-12 w-12 rounded-lg bg-white object-contain p-1 shadow-lg shadow-cyan-950/20"
+                    className="h-12 w-12 rounded-lg bg-white object-contain p-1 shadow-lg shadow-sky-200"
                   />
-                  <h2 className="mt-5 text-2xl font-bold text-white">Create account</h2>
-                  <p className="mt-2 text-sm text-slate-400">Set your identity and choose your classroom role.</p>
+                  <h2 className="mt-5 text-2xl font-bold text-slate-950">Create account</h2>
+                  <p className="mt-2 text-sm text-sky-700">Set your identity and choose your classroom role.</p>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div>
-                    <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+                    <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-sky-700">
                       Full Name
                     </label>
                     <div className="relative">
-                      <FiUser className="absolute left-4 top-3.5 text-slate-500" size={18} />
+                      <FiUser className="absolute left-4 top-3.5 text-sky-500" size={18} />
                       <input
                         type="text"
                         name="name"
                         placeholder="John Doe"
                         value={formData.name}
                         onChange={handleChange}
-                        className="w-full rounded-lg border border-white/10 bg-slate-950/60 py-3 pl-11 pr-4 text-sm text-white outline-none transition focus:border-cyan-200 focus:ring-2 focus:ring-cyan-200/20"
+                        className="w-full rounded-lg border border-sky-200 bg-white py-3 pl-11 pr-4 text-sm text-slate-950 outline-none transition focus:border-sky-300 focus:ring-2 focus:ring-sky-200"
                       />
                     </div>
                     {errors.name && <p className="mt-1 text-sm text-rose-300">{errors.name}</p>}
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+                    <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-sky-700">
                       Email
                     </label>
                     <div className="relative">
-                      <FiMail className="absolute left-4 top-3.5 text-slate-500" size={18} />
+                      <FiMail className="absolute left-4 top-3.5 text-sky-500" size={18} />
                       <input
                         type="email"
                         name="email"
                         placeholder="you@example.com"
                         value={formData.email}
                         onChange={handleChange}
-                        className="w-full rounded-lg border border-white/10 bg-slate-950/60 py-3 pl-11 pr-4 text-sm text-white outline-none transition focus:border-cyan-200 focus:ring-2 focus:ring-cyan-200/20"
+                        className="w-full rounded-lg border border-sky-200 bg-white py-3 pl-11 pr-4 text-sm text-slate-950 outline-none transition focus:border-sky-300 focus:ring-2 focus:ring-sky-200"
                       />
                     </div>
                     {errors.email && <p className="mt-1 text-sm text-rose-300">{errors.email}</p>}
                   </div>
 
                   <div>
-                    <label className="mb-3 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+                    <label className="mb-3 block text-xs font-semibold uppercase tracking-[0.18em] text-sky-700">
                       Account Role
                     </label>
                     <div className="grid grid-cols-3 gap-2">
@@ -241,7 +241,7 @@ export const Register = () => {
                             className={`flex min-h-24 flex-col items-center justify-center gap-2 rounded-lg border px-2 text-xs font-bold transition-all ${
                               isSelected
                                 ? role.accent
-                                : 'border-white/10 bg-white/[0.05] text-slate-300 hover:border-cyan-200/50 hover:bg-white/[0.09]'
+                                : 'border-sky-200 bg-white/80 text-sky-700 hover:border-sky-300 hover:bg-sky-50'
                             }`}
                           >
                             <Icon size={22} />
@@ -254,7 +254,7 @@ export const Register = () => {
 
                   {(formData.role === 'student' || formData.role === 'lecturer') && (
                     <div>
-                      <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+                      <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-sky-700">
                         {formData.role === 'student' ? 'Student ID' : 'Lecturer ID'}
                       </label>
                       <input
@@ -263,11 +263,11 @@ export const Register = () => {
                         placeholder={formData.role === 'student' ? 'Enter student ID' : 'Enter lecturer ID'}
                         value={formData.schoolId}
                         onChange={handleChange}
-                        className="w-full rounded-lg border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-white outline-none transition focus:border-cyan-200 focus:ring-2 focus:ring-cyan-200/20"
+                        className="w-full rounded-lg border border-sky-200 bg-white px-4 py-3 text-sm text-slate-950 outline-none transition focus:border-sky-300 focus:ring-2 focus:ring-sky-200"
                       />
                       {errors.schoolId && <p className="mt-1 text-sm text-rose-300">{errors.schoolId}</p>}
                       {formData.schoolId && (
-                        <div className="mt-3 rounded-lg border border-cyan-200/20 bg-cyan-200/10 p-3 text-sm text-cyan-100">
+                        <div className="mt-3 rounded-lg border border-sky-200 bg-sky-50 p-3 text-sm text-sky-800">
                           <div className="font-semibold">{formData.name || 'User name'}</div>
                           <div>{formData.role === 'student' ? 'Student ID' : 'Lecturer ID'}: {formData.schoolId}</div>
                         </div>
@@ -277,23 +277,23 @@ export const Register = () => {
 
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div>
-                      <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+                      <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-sky-700">
                         Password
                       </label>
                       <div className="relative">
-                        <FiLock className="absolute left-4 top-3.5 text-slate-500" size={18} />
+                        <FiLock className="absolute left-4 top-3.5 text-sky-500" size={18} />
                         <input
                           type={showPassword ? 'text' : 'password'}
                           name="password"
                           placeholder="Enter password"
                           value={formData.password}
                           onChange={handleChange}
-                          className="w-full rounded-lg border border-white/10 bg-slate-950/60 py-3 pl-11 pr-11 text-sm text-white outline-none transition focus:border-cyan-200 focus:ring-2 focus:ring-cyan-200/20"
+                          className="w-full rounded-lg border border-sky-200 bg-white py-3 pl-11 pr-11 text-sm text-slate-950 outline-none transition focus:border-sky-300 focus:ring-2 focus:ring-sky-200"
                         />
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
-                          className="absolute right-4 top-3.5 text-slate-500 transition-colors hover:text-cyan-200"
+                          className="absolute right-4 top-3.5 text-sky-500 transition-colors hover:text-sky-700"
                         >
                           {showPassword ? <FiEyeOff /> : <FiEye />}
                         </button>
@@ -302,23 +302,23 @@ export const Register = () => {
                     </div>
 
                     <div>
-                      <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+                      <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-sky-700">
                         Confirm
                       </label>
                       <div className="relative">
-                        <FiLock className="absolute left-4 top-3.5 text-slate-500" size={18} />
+                        <FiLock className="absolute left-4 top-3.5 text-sky-500" size={18} />
                         <input
                           type={showConfirmPassword ? 'text' : 'password'}
                           name="confirmPassword"
                           placeholder="Confirm password"
                           value={formData.confirmPassword}
                           onChange={handleChange}
-                          className="w-full rounded-lg border border-white/10 bg-slate-950/60 py-3 pl-11 pr-11 text-sm text-white outline-none transition focus:border-cyan-200 focus:ring-2 focus:ring-cyan-200/20"
+                          className="w-full rounded-lg border border-sky-200 bg-white py-3 pl-11 pr-11 text-sm text-slate-950 outline-none transition focus:border-sky-300 focus:ring-2 focus:ring-sky-200"
                         />
                         <button
                           type="button"
                           onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                          className="absolute right-4 top-3.5 text-slate-500 transition-colors hover:text-cyan-200"
+                          className="absolute right-4 top-3.5 text-sky-500 transition-colors hover:text-sky-700"
                         >
                           {showConfirmPassword ? <FiEyeOff /> : <FiEye />}
                         </button>
@@ -337,32 +337,32 @@ export const Register = () => {
                               ['weak', 'medium', 'strong'].indexOf(passwordStrength) >=
                               ['weak', 'medium', 'strong'].indexOf(level)
                                 ? strengthStyles[level]
-                                : 'bg-white/10'
+                                : 'bg-sky-100'
                             }`}
                           />
                         ))}
                       </div>
-                      <p className="mt-2 text-xs capitalize text-slate-400">Password strength: {passwordStrength}</p>
+                      <p className="mt-2 text-xs capitalize text-sky-700">Password strength: {passwordStrength}</p>
                     </div>
                   )}
 
-                  <label className="flex cursor-pointer items-center gap-3 text-sm text-slate-300">
-                    <input type="checkbox" className="h-4 w-4 rounded border-white/20 bg-slate-950" required />
+                  <label className="flex cursor-pointer items-center gap-3 text-sm text-sky-700">
+                    <input type="checkbox" className="h-4 w-4 rounded border-sky-200 bg-white" required />
                     I agree to the Terms and Conditions
                   </label>
 
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full rounded-lg bg-cyan-200 px-4 py-3 text-sm font-black text-slate-950 shadow-lg shadow-cyan-950/30 transition hover:bg-white disabled:cursor-not-allowed disabled:bg-slate-600 disabled:text-slate-300"
+                    className="w-full rounded-lg bg-sky-200 px-4 py-3 text-sm font-black text-slate-950 shadow-lg shadow-sky-200 transition hover:bg-white disabled:cursor-not-allowed disabled:bg-sky-100 disabled:text-sky-700"
                   >
                     {loading ? 'Creating account...' : 'Create Account'}
                   </button>
                 </form>
 
-                <p className="mt-6 text-center text-sm text-slate-400">
+                <p className="mt-6 text-center text-sm text-sky-700">
                   Already have an account?{' '}
-                  <Link to="/login" className="font-bold text-cyan-200 hover:text-white">
+                  <Link to="/login" className="font-bold text-sky-700 hover:text-sky-900">
                     Sign in
                   </Link>
                 </p>

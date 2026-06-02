@@ -12,14 +12,14 @@ export const getNameFromEmail = (email) => {
 
 export const generateRandomColor = () => {
   const colors = [
-    '#FF6B6B',
-    '#4ECDC4',
-    '#45B7D1',
-    '#FFA07A',
-    '#98D8C8',
-    '#F7DC6F',
-    '#BB8FCE',
-    '#85C1E2',
+    '#ffffff',
+    '#f0f9ff',
+    '#e0f2fe',
+    '#bae6fd',
+    '#7dd3fc',
+    '#38bdf8',
+    '#0ea5e9',
+    '#0284c7',
   ]
   return colors[Math.floor(Math.random() * colors.length)]
 }
