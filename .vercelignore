@@ -1,0 +1,16 @@
+node_modules
+.git
+.gitignore
+.env
+.env.local
+.DS_Store
+.vscode
+.idea
+*.log
+*.swp
+*.swo
+dist
+build
+coverage
+.next
+.turbo

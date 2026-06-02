@@ -1,0 +1,34 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "server.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/server.js"
+    }
+  ],
+  "env": {
+    "NODE_ENV": "production",
+    "DATABASE_URL": {
+      "description": "PostgreSQL Database URL",
+      "example": "postgresql://user:password@host:5432/database"
+    },
+    "JWT_SECRET": {
+      "description": "Secret key for JWT token generation",
+      "example": "your-secret-key-min-32-characters"
+    },
+    "JWT_EXPIRY": {
+      "description": "JWT token expiry time",
+      "example": "30d"
+    },
+    "FRONTEND_URL": {
+      "description": "Frontend application URL for CORS",
+      "example": "https://your-frontend.vercel.app"
+    }
+  }
+}
